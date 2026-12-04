@@ -1,0 +1,61 @@
+﻿/* Page typography, sizing, and palette. */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: #172f39;
+  background: #f0f5f4;
+  font: 1rem/1.65 Vazirmatn, Tahoma, sans-serif;
+}
+main { width: min(1050px, calc(100% - 2rem)); margin: 2rem auto; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(1.5rem, 5vw, 2.5rem); }
+h2 { font-size: 1.15rem; overflow-wrap: anywhere; }
+
+/* Search and keyboard-accessible controls. */
+header, .search-row, .choices { display: flex; gap: .6rem; }
+header { align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+form label { display: block; margin-bottom: .35rem; }
+input, button { font: inherit; border-radius: .6rem; padding: .55rem .8rem; }
+input { flex: 1; min-width: 0; border: 1px solid #829da3; }
+button { border: 1px solid #286275; background: #fff; color: #174755; cursor: pointer; }
+#submit { background: #174755; color: white; }
+button:disabled { opacity: .6; cursor: wait; }
+:focus-visible { outline: 3px solid #168099; outline-offset: 3px; }
+
+/* Search feedback and city lists. */
+#history { margin-top: 1rem; }
+.choices { flex-wrap: wrap; margin-top: .4rem; }
+#status { margin-block: .85rem; min-height: 1.65em; }
+
+/* Current conditions use a different palette when the city is dark. */
+.current {
+  padding: clamp(1rem, 4vw, 2rem);
+  border-radius: 1.2rem;
+  background: #cceaf1;
+  overflow-wrap: anywhere;
+}
+.current.is-night { background: #172b49; color: #f1f7ff; }
+.temperature { font-size: clamp(2.4rem, 7vw, 3.8rem); line-height: 1.35; }
+.metrics { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1rem; }
+
+/* Forecast tiles occupy seven equal columns until the mobile breakpoint. */
+#weather > h2 { margin-block: 1.5rem .65rem; }
+.forecast { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .4rem; }
+.day {
+  background: white;
+  border-top: 3px solid #8cc0c5;
+  border-radius: .55rem;
+  padding: .65rem .3rem;
+  font-size: .85rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.day:first-child { border-color: #286275; }
+.day h3 { font-size: inherit; margin: 0; }
+.day .icon { font-size: 1.6rem; }
+
+/* Stack forecast tiles on screens narrower than 600 pixels. */
+@media (width < 600px) {
+  .forecast { grid-template-columns: 1fr; }
+  .day { padding: .8rem; }
+}

@@ -1,0 +1,39 @@
+﻿<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>هوای شهر من</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>هوای شهر من</h1>
+      <button id="unit" type="button"></button>
+    </header>
+    <form id="search">
+      <label for="city">نام شهر</label>
+      <div class="search-row">
+        <input id="city" dir="auto" placeholder="مثلاً تبریز یا Tabriz">
+        <button id="submit" type="submit">جستجو</button>
+      </div>
+    </form>
+    <section id="history" hidden>
+      <h2>شهرهای اخیر</h2>
+      <div id="recent" class="choices"></div>
+    </section>
+    <p id="status" role="status"></p>
+    <div id="results" class="choices"></div>
+    <section id="weather" hidden>
+      <article id="current" class="current"></article>
+      <h2>پیش‌بینی هفت‌روزه</h2>
+      <div id="forecast" class="forecast"></div>
+    </section>
+  </main>
+</body>
+</html>
