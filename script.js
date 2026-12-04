@@ -67,12 +67,17 @@ function element(tag, value, className = '') {
   return node;
 }
 
+// Find the same WMO group for weather labels and page colors.
+function weatherCondition(code) {
+  for (const group of conditions) {
+    if (group[0].includes(code)) return group;
+  }
+}
+
 // Use a shared condition description and icon for every card.
 function condition(code) {
-  for (const [codes, label, icon] of conditions) {
-    if (codes.includes(code)) return `${icon} ${label}`;
-  }
-  return '❔ نامشخص';
+  const group = weatherCondition(code);
+  return group ? `${group[2]} ${group[1]}` : '❔ نامشخص';
 }
 
 // Convert the original Celsius value only when formatting.
@@ -98,6 +103,7 @@ function renderWeather() {
     element('p', `سرعت باد ${measurement(current.wind_speed_10m, 'کیلومتر بر ساعت')}`)
   );
   currentCard.classList.toggle('is-night', current.is_day === 0);
+  currentCard.dataset.condition = weatherCondition(current.weather_code)?.[0][0] ?? '';
   currentCard.querySelector('#current-details').replaceChildren(
     element('h2', [city.name, city.country].filter(Boolean).join('، ')),
     element('p', temperature(current.temperature_2m), 'temperature'),

@@ -173,3 +173,21 @@ button:not(:disabled):hover { background: #dceceb; }
   .day .condition { min-height: 0; }
   .day p:last-child { grid-column: 1 / -1; }
 }
+
+/* Tint the page only while a city's forecast is visible. */
+body:has(#weather:not([hidden]) .current) { background: #e7eef0; }
+body:has(#weather:not([hidden]) .current[data-condition="0"]) { background: #fff3da; }
+body:has(#weather:not([hidden]) .current[data-condition="1"]) { background: #e6f3f8; }
+body:has(#weather:not([hidden]) .current[data-condition="45"]) { background: #e8eded; }
+body:has(#weather:not([hidden]) .current:is([data-condition="51"], [data-condition="61"], [data-condition="80"])) {
+  background: #dcebf6;
+}
+body:has(#weather:not([hidden]) .current:is([data-condition="71"], [data-condition="85"])) {
+  background: #eff5fb;
+}
+body:has(#weather:not([hidden]) .current[data-condition="95"]) { background: #e7e2f2; }
+
+/* Use a cooler base at night while retaining the condition tint. */
+body:has(#weather:not([hidden]) .current.is-night) {
+  background-image: linear-gradient(#384e7133, #384e7110);
+}
