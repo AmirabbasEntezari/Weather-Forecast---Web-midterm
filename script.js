@@ -98,7 +98,7 @@ function renderWeather() {
     element('p', `سرعت باد ${measurement(current.wind_speed_10m, 'کیلومتر بر ساعت')}`)
   );
   currentCard.classList.toggle('is-night', current.is_day === 0);
-  currentCard.replaceChildren(
+  currentCard.querySelector('#current-details').replaceChildren(
     element('h2', [city.name, city.country].filter(Boolean).join('، ')),
     element('p', temperature(current.temperature_2m), 'temperature'),
     element('p', condition(current.weather_code)),
@@ -112,7 +112,7 @@ function renderWeather() {
     const date = new Date(`${daily.time[index]}T00:00:00Z`);
     card.append(
       element('h3', index === 0 ? 'امروز' : weekdays.format(date)),
-      element('p', condition(daily.weather_code[index])),
+      element('p', condition(daily.weather_code[index]), 'condition'),
       element('p', `بیشینه ${temperature(daily.temperature_2m_max[index])}`),
       element('p', `کمینه ${temperature(daily.temperature_2m_min[index])}`),
       element('p', `بارش ${measurement(daily.precipitation_probability_max[index], '٪')}`)

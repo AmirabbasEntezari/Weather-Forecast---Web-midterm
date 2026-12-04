@@ -14,7 +14,6 @@
   <main>
     <header>
       <h1>هوای شهر من</h1>
-      <button id="unit" type="button"></button>
     </header>
     <form id="search">
       <label for="city">نام شهر</label>
@@ -30,7 +29,10 @@
     <p id="status" role="status"></p>
     <div id="results" class="choices"></div>
     <section id="weather" hidden>
-      <article id="current" class="current"></article>
+      <article id="current" class="current">
+        <button id="unit" type="button" dir="ltr"></button>
+        <div id="current-details"></div>
+      </article>
       <h2>پیش‌بینی هفت‌روزه</h2>
       <div id="forecast" class="forecast"></div>
     </section>
